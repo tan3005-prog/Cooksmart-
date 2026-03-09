@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CookSmart - Trending</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <style>
+    .trending-section {
+      background: var(--card-bg, #f8fafc);
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(10,10,10,0.06);
+      margin-top: 32px;
+    }
+    .trending-section h3 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.5rem;
+      color: #764ba2;
+      font-weight: 800;
+    }
+    .trending-recipes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .trending-item {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(10,10,10,0.08);
+      text-align: center;
+      overflow: hidden;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .trending-item:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(102,126,234,0.12);
+    }
+    .trending-photo {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      display: block;
+    }
+    .trending-content {
+      padding: 18px 12px 12px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .trending-number {
+      background: linear-gradient(45deg,#667eea,#764ba2);
+      color: white;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(102,126,234,0.12);
+    }
+    .trending-item h5 {
+      margin: 0 0 6px 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #764ba2;
+    }
+    .trending-item p {
+      margin: 0;
+      color: #667eea;
+      font-size: 0.98rem;
+    }
+    @media (max-width:900px){
+      .trending-recipes {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .trending-item{min-height:180px;}
+      .trending-photo{height:110px;}
+    }
+    @media (max-width:600px){
+      .trending-recipes {
+        grid-template-columns: 1fr;
+      }
+      .trending-section { padding: 10px; }
+    }
+  </style>
+</head>
+<body class="bg-discover">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand"><img src="images/logo.jpg" alt="Logo" style="height:60px; width:200px; border-radius:8%; margin-right:0.5rem; object-fit:cover; vertical-align:middle;"></a>
+      <ul class="navbar-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="discover.html">Discover</a></li>
+        <li><a href="trending.html" class="active">Trending</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="trending-section" id="trending">
+      <h3>🔥 Trending This Week</h3>
+      <div class="trending-recipes" id="trendingRecipes">
+        <div class="trending-item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmYb6jfp-F4cOxlCC9BWm4WuU3fiyYtWMDpw&s" class="trending-photo" alt="Creamy Pasta Alfredo">
+          <div class="trending-content">
+            <div class="trending-number">1</div>
+            <h5>Creamy Pasta Alfredo</h5>
+            <p>4.9 ⭐ • 125 likes</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <img src="https://www.hercircle.in/hcm/Engage/D/54DA0DCF-E327-4085-9B1F-BEE3C1859B63.JPG" class="trending-photo" alt="Spicy Thai Curry">
+          <div class="trending-content">
+            <div class="trending-number">2</div>
+            <h5>Spicy Thai Curry</h5>
+            <p>4.8 ⭐ • 98 likes</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <img src="https://www.loleta.es/wp-content/uploads/2018/07/TARTA-DE-CHOCOLATE-Y-ACEITE1-2121.jpg" class="trending-photo" alt="Chocolate Cake">
+          <div class="trending-content">
+            <div class="trending-number">3</div>
+            <h5>Chocolate Cake</h5>
+            <p>4.7 ⭐ • 87 likes</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <img src="https://img.freepik.com/free-photo/salad-from-tomatoes-cucumber-red-onions-lettuce-leaves-healthy-summer-vitamin-menu-vegan-vegetable-food-vegetarian-dinner-table-top-view-flat-lay_2829-6482.jpg" class="trending-photo" alt="Fresh Garden Salad">
+          <div class="trending-content">
+            <div class="trending-number">4</div>
+            <h5>Fresh Garden Salad</h5>
+            <p>4.6 ⭐ • 76 likes</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <img src="https://media.istockphoto.com/id/1186759790/photo/paneer-tikka-at-skewers-in-black-bowl-at-dark-slate-background-paneer-tikka-is-an-indian.jpg?s=612x612&w=0&k=20&c=cITToqM1KEnrixXjoLhEciqP24SxdKtW3QXykq-W5OE=" class="trending-photo" alt="Paneer Tikka">
+          <div class="trending-content">
+            <div class="trending-number">5</div>
+            <h5>Paneer Tikka</h5>
+            <p>4.5 ⭐ • 65 likes</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP0HbRY0SsECXq3XHqjXUBw3CqK1VfE5PX1w&s" class="trending-photo" alt="Classic Margherita Pizza">
+          <div class="trending-content">
+            <div class="trending-number">6</div>
+            <h5>Classic Margherita Pizza</h5>
+            <p>4.8 ⭐ • 110 likes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 CookSmart. Made with ❤️</p>
+  </footer>
+</body>
+</html>

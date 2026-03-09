@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CookSmart - About</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #2d3436;
+            background: #f5f5f5;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            background: linear-gradient(rgb(246, 242, 243), rgba(250, 250, 250, 0.6)), 
+                        url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600&q=80') center/cover;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 30px;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #9b7ec4 0%,  #9b7ec4 0%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: none;
+            letter-spacing: -1px;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            color:  #2d3436;
+            font-weight: 400;
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: 70px 20px;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #e7d8f6, #c8b3e0);
+            border-radius: 2px;
+        }
+        
+        /* Mission Section */
+        .mission-section {
+            background: linear-gradient(135deg, #e7d8f6 0%, #f5f0fa 100%);
+            color: #333;
+        }
+        
+        .mission-section .section-header h2 {
+            color: #9b7ec4;
+        }
+        
+        .mission-section .section-header h2::after {
+            background: rgba(231, 216, 246, 0.8);
+        }
+        
+        .mission-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .mission-card {
+            background: linear-gradient(rgb(246, 242, 243), rgba(250, 250, 250, 0.6));
+        
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            border: 2px solid rgba(231, 216, 246, 0.6);c
+            transition: all 0.4s ease;
+        }
+        
+        .mission-card:hover {
+            transform: translateY(-10px);
+            background: white;
+            box-shadow: 0 20px 40px rgba(231, 216, 246, 0.5);
+            border-color: #e7d8f6;
+        }
+        
+        .mission-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .mission-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        /* Story Section */
+        .story-section {
+            background: linear-gradient(rgb(246, 242, 243), rgba(250, 250, 250, 0.6)),
+                        url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&q=80') center/cover fixed;
+            color: #333;
+        }
+        
+        .story-section .section-header h2 {
+            color: #9b7ec4;
+        }
+        
+        .story-section .section-header h2::after {
+            background: linear-gradient(90deg, #e7d8f6, #c8b3e0);
+        }
+        
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .story-content p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        /* Team Section */
+        .team-section {
+          background: linear-gradient(rgb(246, 242, 243), rgba(250, 250, 250, 0.6)),
+                        url('https://images.unsplash.com/photo-1543353071-10c8ba85a904?w=1600&q=80') center/cover fixed;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .team-column {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .member-avatar {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(135deg, #e7d8f6 0%, #c8b3e0 100%);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: white;
+            font-weight: 800;
+            box-shadow: 0 15px 40px rgba(231, 216, 246, 0.6);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .member-avatar:hover {
+            transform: scale(1.05);
+        }
+        
+        .member-avatar:active {
+            transform: scale(0.98);
+        }
+        
+        .contact-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #e7d8f6 0%, #c8b3e0 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 216, 246, 0.4);
+        }
+        
+        .contact-btn:hover {
+            background: linear-gradient(135deg, #c8b3e0 0%, #9b7ec4 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 216, 246, 0.6);
+        }
+        
+        .contact-links {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .contact-links.active {
+            display: block;
+        }
+        
+        .contact-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #2d3436;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .contact-link:last-child {
+            margin-bottom: 0;
+        }
+        
+        .contact-link:hover {
+            background: #e7d8f6;
+            border-color: #c8b3e0;
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #e7d8f6 0%, #c8b3e0 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-link:hover .contact-icon {
+            background: linear-gradient(135deg, #c8b3e0 0%, #9b7ec4 100%);
+        }
+        
+        .contact-link span {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .team-member h3 {
+            font-size: 1.4rem;
+            color: #2d3436;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .team-member .role {
+            color: #9b7ec4;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .team-member p {
+            color: #636e72;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-header h2 { font-size: 2rem; }
+            .section { padding: 50px 20px; }
+            .mission-content { grid-template-columns: 1fr; }
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+    <body class="bg-discover">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand"><img src="images/logo.jpg" alt="Logo" style="height:60px; width:200px; border-radius:8%; margin-right:0.5rem; object-fit:cover; vertical-align:middle;"></a>
+      <ul class="navbar-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="discover.html">Discover</a></li>
+        <li><a href="trending.html">Trending</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Cook Smarter, Waste Less</h1>
+            <p>Transform the ingredients in your kitchen into delicious meals while reducing waste and saving time</p>
+        </div>
+    </div>
+    
+    <div class="section mission-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Mission</h2>
+            </div>
+            <div class="mission-content">
+                <div class="mission-card">
+                    <h3>🍳 Simple Cooking</h3>
+                    <p>We believe cooking should be simple, creative, and waste-free. No more staring at your fridge wondering what to cook.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>♻ Zero Waste</h3>
+                    <p>Transform everyday ingredients into extraordinary meals. No more throwing away perfectly good food.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>🎯 Personalized</h3>
+                    <p>Get delicious recipes tailored to what you have on hand. Make the most of your kitchen inventory.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section story-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Story</h2>
+            </div>
+            <div class="story-content">
+                <p>This app was born from a simple observation: too much good food ends up in the trash, not because it's bad, but because people don't know what to do with it.</p>
+                <p>We've all been there — coming home tired, opening the fridge, and feeling overwhelmed by random ingredients that don't seem to go together. We created this platform to bridge that gap between what's in your kitchen and what's on your table.</p>
+                <p>Our vision is a world where home cooking is accessible, creative, and sustainable. Where every carrot, every grain of rice, and every leftover herb finds its way into a delicious meal instead of the garbage bin.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-column">
+                    <div class="team-member">
+                        <div class="member-avatar">TS</div>
+                         <h3>Tanvi Sonune</h3>
+                        <div class="role">Lead Developer</div>
+                        <p>Bridging the gap between technology and user needs. Champions sustainability and zero-waste cooking practices.</p>
+                        <button class="contact-btn" onclick="toggleContacts('contact4')">Contact</button>
+                        <div id="contact4" class="contact-links">
+                            <a href="https://www.linkedin.com/in/tanvi-sonune-0a29a329a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="contact-link" target="_blank">
+                                <div class="contact-icon">💼</div>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="mailto:tanvee3005@gmail.com" class="contact-link">
+                                <div class="contact-icon">✉</div>
+                                <span>Email</span>
+                            </a>
+                            <a href="https://wa.me/1234567890" class="contact-link" target="_blank">
+                                <div class="contact-icon">💬</div>
+                                <span>WhatsApp</span>
+                        
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">AB</div>
+                        <h3>Akshata Biradar</h3>
+                        <div class="role">UI Designer</div>
+                        <p>Dedicated to creating intuitive experiences that bring joy to cooking. Believes great design should be invisible.</p>
+                        <button class="contact-btn" onclick="toggleContacts('contact2')">Contact</button>
+                        <div id="contact2" class="contact-links">
+                            <a href="https://linkedin.com/in/akshata-biradar" class="contact-link" target="_blank">
+                                <div class="contact-icon">💼</div>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="mailto:biradarakshata81@gmail.com" class="contact-link">
+                                <div class="contact-icon">✉</div>
+                                <span>Email</span>
+                            </a>
+                            <a href="https://wa.me/1234567890" class="contact-link" target="_blank">
+                                <div class="contact-icon">💬</div>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-column">
+                    <div class="team-member">
+                        <div class="member-avatar">PM</div>
+                        <h3>Pranjal Manjarekar</h3>
+                        <div class="role">Backend Engineer</div>
+                        <p>Building robust systems that power intelligent recipe matching. Enjoys solving complex problems with elegant code.</p>
+                        <button class="contact-btn" onclick="toggleContacts('contact3')">Contact</button>
+                        <div id="contact3" class="contact-links">
+                            <a href="https://linkedin.com/in/pranjal-manjarekar" class="contact-link" target="_blank">
+                                <div class="contact-icon">💼</div>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="mailto:pranjalmanjarekar050905@gmail.com" class="contact-link">
+                                <div class="contact-icon">✉</div>
+                                <span>Email</span>
+                            </a>
+                            <a href="https://wa.me/1234567890" class="contact-link" target="_blank">
+                                <div class="contact-icon">💬</div>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">KA</div>
+                      <h3>Ketan Agrawal</h3>
+                        <div class="role">Backend Developer</div>
+                        <p>Passionate about building smart solutions that make everyday life easier. Loves experimenting with AI and cooking equally.</p>
+                        <button class="contact-btn" onclick="toggleContacts('contact1')">Contact</button>
+                        <div id="contact1" class="contact-links">
+                            <a href="https://linkedin.com/in/ketan-agrawal" class="contact-link" target="_blank">
+                                <div class="contact-icon">💼</div>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="mailto:ketanagrawal.tech@gmail.com" class="contact-link">
+                                <div class="contact-icon">✉</div>
+                                <span>Email</span>
+                            </a>
+                            <a href="https://wa.me/1234567890" class="contact-link" target="_blank">
+                                <div class="contact-icon">💬</div>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleContacts(id) {
+            const element = document.getElementById(id);
+            const allContacts = document.querySelectorAll('.contact-links');
+            
+            // Close all other contact sections
+            allContacts.forEach(contact => {
+                if (contact.id !== id) {
+                    contact.classList.remove('active');
+                }
+            });
+            
+            // Toggle the clicked one
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
